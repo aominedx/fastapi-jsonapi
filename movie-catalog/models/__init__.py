@@ -1,16 +1,16 @@
-__all__ = [
+__all__ = (
     "Base",
     "db_helper",
     "DatabaseHelper",
     "Movie",
     # "Genre",
-    # "AgeRating",
+    "AgeRating",
     # "MovieGenre",
-]
+)
 
 # from .age_rating import AgeRating
 
-# from .age_rating import AgeRating
+from .age_rating import AgeRating
 from .base import Base
 from .db_helper import DatabaseHelper, db_helper
 
