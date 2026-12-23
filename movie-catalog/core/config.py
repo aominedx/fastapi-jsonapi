@@ -46,14 +46,21 @@ class DbConfig(BaseModel):
     }
 
 
+class RunConfig(BaseModel):
+    host: str = "127.0.0.1"
+    port: int = 8000
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         case_sensitive=False,
         env_nested_delimiter="__",
-        env_prefix="FASTAPI__",
+        env_prefix="MOVIE_CATALOG__",
         extra="ignore",
     )
+    logging: LoggingConfig = LoggingConfig()
+    run: RunConfig = RunConfig()
     db: DbConfig
 
 
