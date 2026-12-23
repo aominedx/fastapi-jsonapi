@@ -2,3 +2,5 @@ movie-catalog/.env
 .venv
 env/
 venv/
+.idea
+idea/
