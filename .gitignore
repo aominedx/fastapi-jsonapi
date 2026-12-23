@@ -1,0 +1,4 @@
+movie-catalog/.env
+.venv
+env/
+venv/
