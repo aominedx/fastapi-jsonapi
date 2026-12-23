@@ -38,6 +38,5 @@ def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
         schema=AgeRatingSchema,
         schema_in_post=AgeRatingCreateSchema,
         schema_in_patch=AgeRatingUpdateSchema,
-        model_id_field_name="name",
     )
     return builder
