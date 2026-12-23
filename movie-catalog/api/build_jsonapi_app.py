@@ -7,7 +7,11 @@ from schemas import MovieCreateSchema, MovieUpdateSchema, MovieSchema
 
 
 def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
-    builder = ApplicationBuilder(app=app)
+    builder = ApplicationBuilder(
+        app=app,
+        tags=["API"],
+        prefix="/api",
+    )
     builder.add_resource(
         path="/movies",
         tags=["Movies"],
