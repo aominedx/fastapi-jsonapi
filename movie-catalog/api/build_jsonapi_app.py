@@ -3,7 +3,7 @@ from fastapi_jsonapi import ApplicationBuilder
 
 from api.generic_view import GenericView
 from models import Movie
-from schemas import MovieAttributesSchema
+from schemas import MovieCreateSchema, MovieUpdateSchema, MovieSchema
 
 
 def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
@@ -14,6 +14,8 @@ def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
         resource_type="movie",
         view=GenericView,
         model=Movie,
-        schema=MovieAttributesSchema,
+        schema=MovieSchema,
+        schema_in_post=MovieCreateSchema,
+        schema_in_patch=MovieUpdateSchema,
     )
     return builder
