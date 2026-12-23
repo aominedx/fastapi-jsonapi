@@ -1,19 +1,19 @@
 from datetime import date
 from typing import TYPE_CHECKING
 
-# from models import MovieGenre
-from models.base import Base
-
-from sqlalchemy.orm import mapped_column, Mapped, relationship
-from models.mixins.int_id_pk import IdIntPk
 from sqlalchemy import Integer, String, Text, Date, ForeignKey
+from sqlalchemy.orm import mapped_column, Mapped, relationship
 
-# if TYPE_CHECKING:
-#     from models import AgeRating, Genre
+from models.base import Base
+from models.mixins.int_id_pk import IdIntPk
+
+# from models.movie_genre import MovieGenre
+
+if TYPE_CHECKING:
+    from models import AgeRating, Genre
 
 
 class Movie(IdIntPk, Base):
-
     title: Mapped[str] = mapped_column(
         String(120),
         index=True,
@@ -29,12 +29,13 @@ class Movie(IdIntPk, Base):
     duration: Mapped[int | None] = mapped_column(
         Integer,
     )
-    # age_rating: Mapped[str | None] = mapped_column(
-    #     ForeignKey("age_ratings.name", ondelete="SET NULL"),
-    # )
-    # age_rating_obj: Mapped["AgeRating"] = relationship(
-    #     back_populates="movies",
-    # )
+
+    age_rating_id: Mapped[int | None] = mapped_column(
+        ForeignKey("age_ratings.id", ondelete="SET NULL"),
+    )
+    age_rating_obj: Mapped["AgeRating | None"] = relationship(
+        back_populates="movies",
+    )
     # genres: Mapped[list["Genre"]] = relationship(
     #     back_populates="movies",
     #     secondary=MovieGenre.__table__,
