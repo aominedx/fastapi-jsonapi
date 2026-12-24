@@ -5,7 +5,7 @@ __all__ = (
     "Movie",
     "Genre",
     "AgeRating",
-    #   "MovieGenre",
+    "MovieGenre",
 )
 
 
@@ -16,4 +16,4 @@ from .db_helper import DatabaseHelper, db_helper
 from .genre import Genre
 from .movie import Movie
 
-# from .movie_genre import MovieGenre
+from .movie_genre import MovieGenre

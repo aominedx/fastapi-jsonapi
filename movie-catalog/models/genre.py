@@ -8,6 +8,7 @@ if TYPE_CHECKING:
     from models import Movie
 from models.base import Base
 from models.mixins.int_id_pk import IdIntPk
+from models.movie_genre import MovieGenre
 
 
 class Genre(IdIntPk, Base):
@@ -21,10 +22,10 @@ class Genre(IdIntPk, Base):
         server_default="",
     )
 
-    # movies: Mapped[list["Movie"]] = relationship(
-    #     back_populates="genres",
-    #     secondary=MovieGenre.__table__,
-    # )
+    movies: Mapped[list["Movie"]] = relationship(
+        back_populates="genres",
+        secondary=MovieGenre.__table__,
+    )
 
     def __str__(self) -> str:
         return self.name

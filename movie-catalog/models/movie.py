@@ -12,6 +12,8 @@ from models.mixins.int_id_pk import IdIntPk
 if TYPE_CHECKING:
     from models import AgeRating, Genre
 
+from models.movie_genre import MovieGenre
+
 
 class Movie(IdIntPk, Base):
     title: Mapped[str] = mapped_column(
@@ -36,10 +38,10 @@ class Movie(IdIntPk, Base):
     age_rating_obj: Mapped["AgeRating | None"] = relationship(
         back_populates="movies",
     )
-    # genres: Mapped[list["Genre"]] = relationship(
-    #     back_populates="movies",
-    #     secondary=MovieGenre.__table__,
-    # )
+    genres: Mapped[list["Genre"]] = relationship(
+        back_populates="movies",
+        secondary=MovieGenre.__table__,
+    )
 
     def __str__(self) -> str:
         return self.title

@@ -6,7 +6,7 @@ from fastapi_jsonapi.types_metadata import RelationshipInfo
 from fastapi_jsonapi.schema_base import BaseModel
 
 if TYPE_CHECKING:
-    from schemas import AgeRatingSchema
+    from schemas import AgeRatingSchema, GenreSchema
 
 title_constrained = Annotated[
     str,
@@ -28,6 +28,13 @@ class MovieBaseSchema(BaseModel):
             resource_type="age-rating",
             id_field_name="name",  # ← связь по name
             resource_id_example="PG-13",
+        ),
+    ] = None
+    genres: Annotated[
+        Optional[list["GenreSchema"]],
+        RelationshipInfo(
+            resource_type="genre",
+            many=True,
         ),
     ] = None
 
