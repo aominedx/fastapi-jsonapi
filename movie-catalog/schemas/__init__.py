@@ -7,6 +7,10 @@ __all__ = (
     "AgeRatingCreateSchema",
     "AgeRatingUpdateSchema",
     "AgeRatingSchema",
+    "GenreBaseSchema",
+    "GenreCreateSchema",
+    "GenreUpdateSchema",
+    "GenreSchema",
 )
 
 from .movie import MovieBaseSchema, MovieSchema, MovieCreateSchema, MovieUpdateSchema
@@ -15,4 +19,10 @@ from .age_rating import (
     AgeRatingCreateSchema,
     AgeRatingUpdateSchema,
     AgeRatingSchema,
+)
+from .genre import (
+    GenreSchema,
+    GenreBaseSchema,
+    GenreCreateSchema,
+    GenreUpdateSchema,
 )
