@@ -28,6 +28,7 @@ def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
         schema=MovieSchema,
         schema_in_post=MovieCreateSchema,
         schema_in_patch=MovieUpdateSchema,
+        model_id_field_name="id",
     )
     builder.add_resource(
         path="/age-ratings",
@@ -38,5 +39,6 @@ def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
         schema=AgeRatingSchema,
         schema_in_post=AgeRatingCreateSchema,
         schema_in_patch=AgeRatingUpdateSchema,
+        model_id_field_name="name",
     )
     return builder
