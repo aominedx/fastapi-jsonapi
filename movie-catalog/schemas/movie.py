@@ -1,8 +1,12 @@
 from datetime import date
-from typing import Annotated
+from typing import Annotated, Optional, TYPE_CHECKING
 
 from annotated_types import MinLen, MaxLen
-from pydantic import BaseModel
+from fastapi_jsonapi.types_metadata import RelationshipInfo
+from fastapi_jsonapi.schema_base import BaseModel
+
+if TYPE_CHECKING:
+    from schemas import AgeRatingSchema
 
 title_constrained = Annotated[
     str,
@@ -17,7 +21,15 @@ class MovieBaseSchema(BaseModel):
     description: str
     release_date: date | None = None
     duration: int | None = None
-    age_rating: str | None = None
+    age_rating_id: int | None = None
+    age_rating_obj: Annotated[
+        Optional["AgeRatingSchema"],
+        RelationshipInfo(
+            resource_type="age-rating",
+            id_field_name="name",  # ← связь по name
+            resource_id_example="PG-13",
+        ),
+    ] = None
 
 
 class MovieCreateSchema(MovieBaseSchema):
