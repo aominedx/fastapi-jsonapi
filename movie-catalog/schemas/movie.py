@@ -34,6 +34,8 @@ class MovieBaseSchema(BaseModel):
         Optional[list["GenreSchema"]],
         RelationshipInfo(
             resource_type="genre",
+            id_field_name="name",
+            resource_id_example="history",
             many=True,
         ),
     ] = None
