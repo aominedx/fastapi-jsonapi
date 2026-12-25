@@ -53,6 +53,6 @@ def build_jsonapi_app(app: FastAPI) -> ApplicationBuilder:
         schema=GenreSchema,
         schema_in_post=GenreCreateSchema,
         schema_in_patch=GenreUpdateSchema,
-        model_id_field_name="id",
+        model_id_field_name="name",
     )
     return builder
