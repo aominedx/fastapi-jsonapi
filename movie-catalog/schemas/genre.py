@@ -38,4 +38,4 @@ class GenreUpdateSchema(GenreBaseSchema):
 
 
 class GenreSchema(GenreBaseSchema):
-    name: int
+    name: str
